@@ -1,0 +1,61 @@
+# the YM6 export: the SONG view's EXPORT YM6 action, the exporter straight to a file, and the same
+# bytes over the link. Check the files with: python3 tools/ym6tool.py validate build/scenarios/export/*.ym6
+wait 300
+tap HOME
+expect view 0
+tap SEQ
+tap SEQ
+expect view 3
+# EXPORT YM6 is the last row of the SONG view
+spin SELECT 14
+expect song_row 14
+expect uiym6 0
+wait 500
+shot export_row.png
+# played while it is chosen: the song is stopped first, then exported
+tap PLAY
+wait 600
+expect playing 1
+tap SEL
+wait 800
+expect playing 0
+expectstr msg YM6_READY
+expect uiym6 >1000
+wait 600
+shot export_ready.png
+# the same song straight from the exporter, then through the link
+export_ym6 song.ym6
+expect ym6bytes >1000
+expect ym6frames >200
+expect ym6loop >0
+linkexport song_link.ym6
+expect ym6bytes >1000
+# the song's own clock and stereo mode go into the file: the next clock (1.7734 MHz), mono
+spin SELECT -9
+expect song_row 5
+turn K1 1
+expect clock 1
+spin SELECT 2
+expect song_row 7
+turn K1 1
+turn K1 1
+expect stereo 0
+export_ym6 song_st_mono.ym6
+expect ym6bytes >1000
+linkexport song_st_mono_link.ym6
+# the demo's loop point is position 1: the file loops from its frame
+expect ym6loop >0
+# a minimal song: one position of 64 empty rows exports too
+tap GLO
+wait 200
+turn SELECT 1
+tap ENV
+wait 100
+tap ENV
+wait 100
+expect view 0
+expect nord 1
+export_ym6 song_new.ym6
+expect ym6bytes >100
+expect ym6frames >0
+linkexport song_new_link.ym6

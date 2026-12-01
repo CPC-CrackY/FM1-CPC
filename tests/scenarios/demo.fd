@@ -1,0 +1,45 @@
+# a new FM-1 plays its demo song: the pattern view follows, the mixer lights up
+wait 300
+tap HOME
+expect view 0
+expect nord 8
+expect rows 64
+expect tempo 50
+expect speed 6
+expect loop 1
+expect clock 0
+expect stereo 1
+expectstr title NEON_CPC
+wav demo.wav
+peakreset
+tap PLAY
+wait 1500
+expect playing 1
+expect level >3
+shot play_pattern.png
+turn ALGO 1
+wait 1200
+shot play_pattern_b.png
+tap HOME
+expect view 1
+wait 1500
+expect chlevel0 >0
+shot play_mixer.png
+wait 4000
+expect play_ord >0
+tap HOME
+turn ALGO -1
+tap SEQ
+expect view 2
+wait 500
+shot play_orders.png
+tap SEQ
+expect view 3
+wait 300
+shot play_song.png
+tap PLAY
+wait 300
+wavstop
+expect playing 0
+expect peak_db_max -1
+expect peak_db_min -30

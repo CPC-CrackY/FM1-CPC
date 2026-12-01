@@ -1,0 +1,75 @@
+# a tour: the intro, then every view, with notes entered and played
+wait 700
+shot intro1.png
+wait 900
+shot intro2.png
+expect view 8
+tap PLAY
+expect view 0
+wait 400
+expect dirty 0
+shot pattern_demo.png
+tap REC
+expect edit 1
+tapkey 7
+tapkey 11
+tapkey 14
+tapkey 19
+expect row 4
+tap FX
+expect fxslot 1
+wait 100
+shot pattern_fx.png
+tap FX
+tap FX
+tap FX
+expect fxslot 0
+tap PLAY
+wait 900
+expect playing 1
+shot pattern_play.png
+tap HOME
+expect view 1
+wait 600
+shot mixer.png
+tap HOME
+expect view 0
+tap SEQ
+expect view 2
+wait 300
+shot orders.png
+tap SEQ
+expect view 3
+wait 300
+shot song.png
+tap EDIT
+expect view 4
+wait 300
+shot ins_vol.png
+tap ENV
+wait 200
+shot ins_pitch.png
+tap LFO
+wait 200
+shot ins_arp.png
+tap FX
+wait 200
+shot ins_noise.png
+tap ARP
+wait 200
+shot ins_hw.png
+tap SEL
+expect view 5
+wait 300
+shot library.png
+tap EDIT
+tap GLO
+expect view 6
+wait 300
+shot songs.png
+tap GLO
+expect view 7
+wait 300
+shot setup.png
+tap PLAY
+expect playing 0

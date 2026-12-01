@@ -1,0 +1,101 @@
+# the instruments: the PRESET knob picks the one the keys play; every factory preset of the library
+# sounds through the keys on its own channel and ends with the key; a preset loaded into a free
+# instrument of the song is played from the pattern
+wait 300
+tap HOME
+tap GLO
+expect view 6
+turn SELECT 1
+tap ENV
+expect view 0
+expect nord 1
+expect ins 1
+expect insblank1 0
+# the PRESET knob: the next instrument is the one the keys play (the song starts with the factory set)
+turn PRESET 2
+expect ins 3
+key 0 down
+wait 150
+expect jams 1
+expect jamch 0
+expect chins0 3
+peakreset
+wait 200
+expect peak_db_min -50
+key 0 up
+wait 800
+expect jams 0
+expect hanging 0
+turn PRESET -2
+expect ins 1
+# the library's factory groups: all 64 presets, each one heard from key 0 on channel A (the audition
+# instrument), gone with the key
+tap EDIT
+expect view 4
+tap SEL
+expect view 5
+expect lib_src 0
+expect lib_pos 0
+repeat 8
+repeat 8
+peakreset
+key 0 down
+wait 60
+expect jams 1
+expect chins0 63
+wait 200
+expect peak_db_min -60
+key 0 up
+wait 400
+expect jams 0
+expect hanging 0
+turn SELECT 1
+endrepeat
+turn ALGO 1
+endrepeat
+expect lib_src 8
+expect hanging 0
+# a preset loaded into a free instrument: group 1, entry 2 into instrument 40
+turn ALGO 1
+expect lib_src 0
+turn ALGO 1
+expect lib_src 1
+turn SELECT 2
+expect lib_pos 2
+tap EDIT
+expect view 4
+spin PRESET 39
+expect ins 40
+expect insblank40 1
+tap SEL
+expect view 5
+tap SEL
+expect view 4
+expect insblank40 0
+expect ins 40
+expect dirty 1
+wait 1200
+shot loaded.png
+# and played from the pattern: the key on A with instrument 40, in the cell and at the output
+tap HOME
+expect view 0
+tap REC
+tapkey 0
+tap REC
+expect cins0.0 40
+key 0 down
+wait 150
+expect chins0 40
+peakreset
+wait 200
+expect peak_db_min -60
+key 0 up
+wait 800
+expect jams 0
+expect hanging 0
+tap PLAY
+wait 400
+tap PLAY
+wait 600
+expect playing 0
+expect hanging 0

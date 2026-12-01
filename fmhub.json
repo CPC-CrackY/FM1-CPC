@@ -1,0 +1,6 @@
+{
+  "what": "A YM2149F / AY-3-8910 music tracker in the spirit of the Amstrad CPC, Atari ST and ZX Spectrum: three tone channels, noise, the hardware envelope with its 16 shapes, Arkos Tracker style instruments and arpeggios, an example song and YM6 export.",
+  "author": "FM1-CPC-Tracker, after FM1-TRAX by jartificer",
+  "kinds": ["tracker"],
+  "image": "docs/card.png"
+}

@@ -1,0 +1,151 @@
+# the orders view: positions, patterns, heights, transposes, tracks (shared and unique), loop, marker
+wait 300
+tap HOME
+expect view 0
+tap SEQ
+expect view 2
+expect nord 8
+expect o_ord 0
+expect o_col 0
+expect opat0 0
+expect opat1 1
+expect opat2 1
+expect opat3 2
+expect opat7 4
+expect oheight7 32
+expect otrans5.0 2
+expect otrans5.2 0
+expect loop 1
+expect omark0 1
+wait 1000
+shot orders_demo.png
+# SELECT picks the position; its pattern's three tracks are shown (one track each, numbered as allocated)
+spin SELECT 5
+expect o_ord 5
+expect opat5 1
+expect otrk0 3
+expect otrk1 4
+expect otrk2 5
+spin SELECT -5
+expect otrk0 0
+expect otrk1 1
+expect otrk2 2
+# ALGO walks the columns: PAT HGT TA TB TC KA KB KC
+turn ALGO 7
+expect o_col 7
+turn ALGO 5
+expect o_col 7
+# K1 on a track column: the pattern's track C is the verse's (5): shared, shown in the accent colour
+spin K1 3
+expect otrk2 5
+expect dirty 1
+wait 100
+shot orders_tracks.png
+# FX held: that track becomes the pattern's own again (the verse keeps its track)
+hold FX 1200
+expect otrk2 !5
+expectstr msg MADE_UNIQUE
+spin SELECT 1
+expect otrk2 5
+# held on a track that is not shared: nothing to do
+hold FX 1200
+expect otrk2 5
+expectstr msg TRACK_IS_UNIQUE
+# ENV: a new position after this one, with a new empty pattern
+expect nord 8
+tap ENV
+expect nord 9
+expect o_ord 2
+expect opat2 !1
+expect opat2 !0
+turn ALGO -7
+expect o_col 0
+# K1 on the PAT column / K2 anywhere: the pattern number
+turn K2 1
+expect opat2 >1
+turn K2 -1
+turn K1 1
+turn K1 -1
+shot orders_new.png
+# LFO tap: a copy of the position's pattern, with its own tracks
+spin SELECT 2
+expect o_ord 4
+tap LFO
+expect nord 10
+expect o_ord 5
+expect opat5 !2
+expect opat5 !0
+# the height: HGT column, K1 lowers it (0 = the song's rows), more than the song has: refused
+turn ALGO 1
+expect o_col 1
+spin K1 -16
+expect oheight5 48
+shot orders_height.png
+spin K1 40
+expectstr msg ROWS
+expect oheight5 0
+# the transpose
+turn ALGO 1
+spin K1 12
+expect otrans5.0 12
+turn ALGO 1
+spin K1 -7
+expect otrans5.1 -7
+shot orders_transpose.png
+# the loop point (K4)
+expect loop 1
+turn K4 2
+expect loop 3
+turn K4 -9
+expect loop 0
+turn K4 1
+# the song's length (K3): a position at the end, or one off it
+turn K3 1
+expect nord 11
+turn K3 -1
+turn K3 -1
+expect nord 9
+# SEL held: a marker, again: off
+expect omark5 0
+hold SEL 1200
+expect omark5 1
+expectstr msg MARKER_SET
+hold SEL 1200
+expect omark5 0
+shot orders_marker.png
+# LFO held: the position is taken off the list
+expect o_ord 5
+hold LFO 900
+expect nord 8
+expectstr msg POSITION
+# PLAY starts from the position under the cursor
+spin SELECT -2
+expect o_ord 3
+tap PLAY
+wait 400
+expect playing 1
+expect play_ord 3
+shot orders_playing.png
+tap PLAY
+wait 200
+expect playing 0
+expect hanging 0
+# SEL: this position in the pattern view
+spin SELECT 1
+tap SEL
+wait 300
+expect view 0
+expect ord 4
+expect row 0
+expect pat 2
+# SEQ again leads to the same position, and on to the song view
+tap SEQ
+expect view 2
+expect o_ord 4
+tap SEQ
+expect view 3
+tap SEQ
+expect view 2
+# a pattern's own track changes show in the pattern view: the track under the cursor edits the shared pattern
+tap HOME
+expect view 0

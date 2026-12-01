@@ -1,0 +1,97 @@
+# the keys play the cursor's channel: after a song has played and stopped too, and a key held keeps
+# sounding when a newer one is let go (panel keys and MIDI). Measured at the audio output.
+wait 300
+tap HOME
+expect view 0
+tap PLAY
+wait 3000
+tap PLAY
+wait 600
+expect playing 0
+expect hanging 0
+key 0 down
+wait 100
+peakreset
+wait 200
+expect peak_db_min -45
+expect jams 1
+key 0 up
+wait 800
+expect jams 0
+# overlapping: 0 down, 4 down, 4 up: key 0's note goes on
+key 0 down
+wait 100
+key 4 down
+wait 100
+expect jams 1
+key 4 up
+wait 300
+peakreset
+wait 200
+expect peak_db_min -45
+expect jams 1
+key 0 up
+wait 800
+peakreset
+wait 200
+expect peak_db_max -50
+expect jams 0
+# the keys follow the channel under the cursor: B, then C
+turn ALGO 1
+expect ch 1
+key 2 down
+wait 200
+expect jamch 1
+peakreset
+wait 200
+expect peak_db_min -45
+key 2 up
+wait 800
+turn ALGO 1
+expect ch 2
+key 2 down
+wait 200
+expect jamch 2
+key 2 up
+wait 800
+peakreset
+wait 200
+expect peak_db_max -50
+turn ALGO -2
+expect ch 0
+# MIDI the same: C-4 on, D-4 on, C-4 off leaves D-4 sounding; D-4 off stops it
+midi 90 3C 64
+wait 100
+midi 90 3E 64
+wait 100
+midi 80 3C 00
+wait 300
+peakreset
+wait 200
+expect peak_db_min -45
+midi 80 3E 00
+wait 800
+peakreset
+wait 200
+expect peak_db_max -50
+expect jams 0
+expect hanging 0
+# the octave: OCT+ shifts the keys, the jam at the new pitch ends all the same
+tap OCT+
+expect oct 4
+key 0 down
+wait 200
+key 0 up
+wait 800
+tap OCT-
+tap OCT-
+expect oct 2
+key 0 down
+wait 200
+key 0 up
+wait 800
+peakreset
+wait 200
+expect peak_db_max -50
+expect jams 0
+expect hanging 0

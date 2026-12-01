@@ -1,0 +1,88 @@
+# the mixer view: live levels, notes, registers, mutes (K1..K3), peak reset (K4), channel (ALGO)
+wait 300
+tap HOME
+expect view 0
+tap HOME
+expect view 1
+wait 1000
+shot mixer_idle.png
+expect level 0
+expect mute 0
+peakreset
+tap PLAY
+wait 2200
+expect playing 1
+expect level >3
+expect reg7 !255
+shot mixer_play.png
+# the three channels light up over the song
+repeat 3
+expect level >0
+wait 700
+endrepeat
+# K1..K3 mute A, B, C, one by one
+turn K1 1
+expect mute 1
+wait 400
+shot mixer_mute_a.png
+turn K2 1
+expect mute 3
+turn K3 1
+expect mute 7
+wait 400
+peakreset
+wait 500
+expect peak_db_max -70
+shot mixer_mute_all.png
+turn K1 1
+turn K2 1
+turn K3 1
+expect mute 0
+wait 600
+expect level >0
+# ALGO picks the channel, up to C and not beyond
+turn ALGO 1
+expect ch 1
+turn ALGO 1
+turn ALGO 1
+expect ch 2
+turn ALGO -1
+turn ALGO -1
+turn ALGO -1
+expect ch 0
+# LFO mutes the channel, held it solos it
+turn ALGO 1
+tap LFO
+expect mute 2
+tap LFO
+expect mute 0
+hold LFO 800
+expect mute 5
+wait 300
+shot mixer_solo_b.png
+hold LFO 800
+expect mute 0
+# K4 drops the peak holds
+wait 600
+turn K4 1
+shot mixer_peaks_reset.png
+# stopping leaves nothing hanging, the levels fall
+tap PLAY
+wait 800
+expect playing 0
+expect hanging 0
+expect level 0
+shot mixer_stopped.png
+# the keys feed the mixer too: the jam shows in its channel
+turn PRESET 2
+key 7 down
+wait 300
+expect jams 1
+expect level >0
+shot mixer_jam.png
+key 7 up
+wait 500
+tap HOME
+expect view 0
+tap HOME
+expect view 1
