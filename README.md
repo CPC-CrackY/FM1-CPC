@@ -1,4 +1,4 @@
-# FM1-CPC-Tracker
+# FM1-CPC-Tracke
 
 Custom firmware that turns the M-VAVE FM-1 into a **tracker for the YM2149F / AY-3-8910**, the sound chip
 of the Amstrad CPC, the Atari ST and the ZX Spectrum (128K). It emulates the chip (three square-wave
@@ -6,7 +6,7 @@ channels, noise, the hardware envelope) and gives you a pattern tracker in the s
 [Arkos Tracker 3](https://www.julien-nevo.com/arkostracker/), played from the FM-1's own keys and knobs. Songs
 export to **YM6**, and a converter turns them into Arkos Tracker 3 songs.
 
-FM1-CPC-Tracker is derived from [FM1-TRAX](https://github.com/jartificer/fm1-trax) (a Mega Drive tracker for
+FM1-CPC-Tracker is derived from [FM1-TRAX](https://github.com/jartificer/fm1-trax) (a Mega Drive tracker fo
 the same hardware): the platform, the screen framework, the controls, the storage and the installer are kept;
 the sound engine, the song model, the player and the screens are new.
 
@@ -20,11 +20,11 @@ the sound engine, the song model, the player and the screens are new.
 
 ## What it does
 
-- **The chip, register by register.** Three tone channels A, B and C (12-bit periods), the noise generator
+- **The chip, register by register.** Three tone channels A, B and C (12-bit periods), the noise generato
   (5 bits) mixable per channel with the tone, the 16 volume levels, and the **hardware envelope** with all
   16 shapes of R13 (attack, decay, sustain, repeat; shapes 0 to 3 act as 9 and 4 to 7 as 15, as on the chip).
   The state is kept as registers **R0 to R13** (`YM2149State`): what you hear and what the YM6 file holds
-  are the same frames. Clocks: CPC 1 MHz, ZX 1.77 MHz, Atari ST 2 MHz, MSX and Pentagon; stereo ABC, ACB or
+  are the same frames. Clocks: CPC 1 MHz, ZX 1.77 MHz, Atari ST 2 MHz, MSX and Pentagon; stereo ABC, ACB o
   mono; any replay frequency from 1 to 300 Hz (50 Hz on a CPC).
 - **Instruments as in Arkos Tracker 3.** Four software envelopes of variable length with a loop point and
   their own speed (**volume, pitch, arpeggio, noise**), the hardware envelope (shape, period, ratio,
@@ -36,7 +36,7 @@ the sound engine, the song model, the player and the screens are new.
   sequences.
 - **A tracker with Arkos Tracker 3's model.** A song is a list of **positions** (up to 256), each playing a
   **pattern** of three **tracks** (A, B, C) of 1 to 128 rows (64 by default), with a height and a
-  transposition per channel, a loop point and markers. A cell holds a note, an instrument and up to four
+  transposition per channel, a loop point and markers. A cell holds a note, an instrument and up to fou
   effects (the sixteen of Arkos Tracker 3: arpeggio table, 3- and 4-note arpeggios, pitch slides, fast
   slides, glide, volume slides, pitch table, envelope speeds, track volume, reset; plus `T`, the speed).
   Tracks can be shared between patterns.
@@ -69,10 +69,10 @@ with), `neon_cpc.ym` (YM6) and `neon_cpc.aks` (Arkos Tracker 3).
 | [docs/DESIGN.md](docs/DESIGN.md) | Design of the firmware as built (French) |
 | [docs/AT3-MAPPING.md](docs/AT3-MAPPING.md) | Mapping to Arkos Tracker 3, `.aks` and YM6 routes (French) |
 
-## Try it in your browser
+## Try it in your browse
 
 `web/` is a static site: the firmware compiled to WebAssembly, running on a drawing of the FM-1's panel, played
-with the mouse or the computer keyboard (press PLAY), and an installer for a connected FM-1 (Chrome, Edge or
+with the mouse or the computer keyboard (press PLAY), and an installer for a connected FM-1 (Chrome, Edge o
 Opera). Serve it with any static server, for example:
 
 ```
@@ -112,8 +112,8 @@ install M-VAVE's stock package the same way, or with M-VAVE's updater. The insta
 V15 and V16 files (`FM-1.fwsc` from m-vave.com/download) unchanged, over either version's boot area.
 
 FM1-CPC-Tracker keeps its songs and instruments in its own format. It **cannot read the projects, patterns,
-presets or samples of other firmwares** (including FM1-TRAX's), and its song store may overwrite data another
-firmware left in the flash, so back up anything you want to keep before you install it. Likewise, other
+presets or samples of other firmwares** (including FM1-TRAX's), and its song store may overwrite data anothe
+firmware left in the flash, so back up anything you want to keep before you install it. Likewise, othe
 firmwares cannot read its songs: export them to a computer first (`.fm1c` to keep editing, YM6 to play).
 
 Holding OCT- and OCT+ for 5 seconds puts the firmware into update mode, for an installer that cannot reach it
@@ -140,7 +140,7 @@ python3 tools/fm1cpc_link.py list                    # the saved songs; also: in
 ```
 
 It is tested against the firmware's own `link.c` in the host simulator (`tests/link_test.py`: the file it reads
-back is byte for byte the one the exporter writes) but **not on a real FM-1**. On a computer, the same exporter
+back is byte for byte the one the exporter writes) but **not on a real FM-1**. On a computer, the same exporte
 is in a command-line tool:
 
 ```
@@ -180,7 +180,8 @@ of the envelope.
 
 The full control map, view by view, is in [docs/GUIDE-UTILISATEUR.md](docs/GUIDE-UTILISATEUR.md).
 
-New to trackers? Follow the French [first-song tutorial](docs/TUTORIEL-PREMIER-MORCEAU.md):
+New to trackers? Follow the first-song tutorial in [English](docs/TUTORIAL-FIRST-SONG.md),
+[French](docs/TUTORIEL-PREMIER-MORCEAU.md) or [Spanish](docs/TUTORIAL-PRIMERA-CANCION.md):
 create instruments, compose and arrange a complete piece, save it and export YM6.
 
 ## Building

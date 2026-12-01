@@ -1,5 +1,7 @@
 # Mon premier morceau avec FM1-CPC-Tracker
 
+English: [TUTORIAL-FIRST-SONG.md](TUTORIAL-FIRST-SONG.md) · Español: [TUTORIAL-PRIMERA-CANCION.md](TUTORIAL-PRIMERA-CANCION.md)
+
 Un atelier pour découvrir le **M-VAVE FM-1**, comprendre un **tracker**, fabriquer ses sons et composer
 une petite musique complète, puis l'exporter en **YM6**.
 
